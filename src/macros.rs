@@ -124,7 +124,6 @@ macro_rules! color_enum {
 
             /// Returns every palette entry sharing an exact packed RGB value.
             /// Aliases retain their identity; values above 0xFFFFFF have no matches.
-            #[must_use]
             pub fn matching_rgb(rgb: u32) -> impl DoubleEndedIterator<Item = Self> {
                 Self::ALL.iter().copied().filter(move |color| color.rgb() == rgb)
             }
@@ -168,7 +167,6 @@ macro_rules! group_members {
     ($parent:ident, $method:ident, $child:ident, $relation:ident) => {
         impl $parent {
             /// Enumerates matching members of this library's documented selection.
-            #[must_use]
             pub fn $method(self) -> impl DoubleEndedIterator<Item = $child> {
                 $child::ALL
                     .iter()

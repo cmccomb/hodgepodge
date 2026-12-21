@@ -18,7 +18,7 @@
 //! assert_eq!(lion.taxon().lineage()[0].scientific_name(), "Eukaryota");
 //! ```
 //!
-//! [`Species`](crate::taxonomy::Species) implements the common [`Dataset`](crate::Dataset) contract.
+//! [`Species`](crate::taxonomy::Species) implements the common [`Dataset`] contract.
 //! Hierarchical aliases are real enum variants and can appear in patterns.
 //! Paths use the principal ranks; the full record retains intermediate ranks.
 //! Missing source ranks are skipped, and duplicate group names gain source-ID

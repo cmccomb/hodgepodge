@@ -1263,7 +1263,6 @@ impl super::Country {
 }
 impl IsoCountry {
     /// Returns all matching legacy variants, retaining aliases such as Burma/Myanmar.
-    #[must_use]
     pub fn legacy_countries(self) -> impl DoubleEndedIterator<Item = super::Country> {
         super::Country::ALL
             .iter()
@@ -1279,7 +1278,6 @@ impl IsoCountry {
             .find(|member| member.iso_country() == self)
     }
     /// Returns the 50 US states for the United States, or an empty iterator elsewhere.
-    #[must_use]
     pub fn states(self) -> impl DoubleEndedIterator<Item = super::States> {
         super::States::ALL
             .iter()
@@ -1287,7 +1285,6 @@ impl IsoCountry {
             .filter(move |state| state.iso_country() == self)
     }
     /// Returns Canadian provinces and territories for Canada, or an empty iterator elsewhere.
-    #[must_use]
     pub fn canadian_provinces(self) -> impl DoubleEndedIterator<Item = super::CanadianProvince> {
         super::CanadianProvince::ALL
             .iter()
