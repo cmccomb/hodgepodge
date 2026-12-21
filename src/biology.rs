@@ -476,7 +476,6 @@ impl Codon {
 }
 impl AminoAcid {
     /// Enumerates codons encoding this residue during elongation in NCBI table 1.
-    #[must_use]
     pub fn standard_codons(self) -> impl DoubleEndedIterator<Item = Codon> {
         Codon::ALL
             .iter()

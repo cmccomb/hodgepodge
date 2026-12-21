@@ -114,7 +114,7 @@ fn every_variant_round_trips_through_its_name() {
         for &value in T::ALL {
             let name = value.to_string();
             assert_eq!(name, value.as_str());
-            assert!(!value.label().is_empty());
+            assert_ne!(value.label(), "");
             assert_eq!(name.parse::<T>(), Ok(value));
             assert_eq!(name.to_ascii_lowercase().parse::<T>(), Ok(value));
             assert_eq!(name.to_ascii_uppercase().parse::<T>(), Ok(value));
@@ -180,10 +180,10 @@ fn every_dataset_supports_caller_seeded_sampling() {
 #[test]
 fn every_dataset_has_explicit_provenance_and_unique_identity() {
     fn check<T: Dataset>() {
-        assert!(!T::INFO.id.is_empty());
-        assert!(!T::INFO.scope.is_empty());
-        assert!(!T::INFO.license.is_empty());
-        assert!(!T::INFO.sources.is_empty());
+        assert_ne!(T::INFO.id, "");
+        assert_ne!(T::INFO.scope, "");
+        assert_ne!(T::INFO.license, "");
+        assert_ne!(T::INFO.sources, []);
         assert!(DATASETS.contains(&T::INFO));
         for source in T::INFO.sources {
             assert!(source.url.starts_with("https://"));
