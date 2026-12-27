@@ -2,6 +2,20 @@ use hodgepodge::*;
 use std::collections::HashSet;
 
 #[test]
+fn card_constants_match_the_documented_deck_order() {
+    // DATASETS.md defines the suit order and Ace-to-King ranks for each suit.
+    let suits = [Suit::Hearts, Suit::Clubs, Suit::Spades, Suit::Diamonds];
+    assert_eq!(Card::COUNT, 52);
+    assert_eq!(Card::COUNT, Suit::COUNT * Rank::COUNT);
+    assert_eq!(Card::ALL.len(), Card::COUNT);
+    assert_eq!(Card::ALL, standard_deck().as_slice());
+    for (i, card) in Card::ALL.iter().enumerate() {
+        assert_eq!(card.suit, suits[i / 13]);
+        assert_eq!(usize::from(card.rank.ordinal()), i % 13 + 1);
+    }
+}
+
+#[test]
 fn a_standard_deck_has_each_suit_rank_pair_once() {
     let deck = standard_deck();
     assert_eq!(deck.iter().collect::<HashSet<_>>().len(), 52);
