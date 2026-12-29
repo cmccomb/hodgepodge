@@ -158,6 +158,10 @@ pub use colors::*;
 pub mod science;
 pub use science::*;
 
+/// Regular solids and their geometric relationships.
+pub mod geometry;
+pub use geometry::*;
+
 /// Geographic datasets covering continents, regions, and states.
 pub mod geography;
 pub use geography::*;

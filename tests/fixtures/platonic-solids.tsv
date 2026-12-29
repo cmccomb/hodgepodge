@@ -1,0 +1,5 @@
+Tetrahedron	4	6	4	3	3	Tetrahedron
+Cube	6	12	8	4	3	Octahedron
+Octahedron	8	12	6	3	4	Cube
+Dodecahedron	12	30	20	5	3	Icosahedron
+Icosahedron	20	30	12	3	5	Dodecahedron
