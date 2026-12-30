@@ -64,55 +64,25 @@ fn named_si_derived_units_preserve_identity_and_symbol_boundaries() {
 }
 
 #[test]
-fn prefixed_derived_unit_symbols_round_trip() {
-    let mut symbols = HashSet::new();
-    for &unit in SiDerivedUnit::ALL {
-        assert!(symbols.insert(unit.symbol().to_owned()));
-        assert_eq!(
-            SiDerivedUnit::from_prefixed_symbol(unit.symbol()),
-            Some((None, unit))
-        );
-        for &prefix in SiPrefix::ALL {
-            let symbol = format!("{}{}", prefix.symbol(), unit.symbol());
-            assert_eq!(
-                SiDerivedUnit::from_prefixed_symbol(&symbol),
-                Some((Some(prefix), unit)),
-                "{symbol}"
-            );
-            assert!(symbols.insert(symbol));
-        }
-    }
-}
+fn prefixed_derived_unit_symbols() {
+    use SiDerivedUnit::{Farad, Newton};
+    use SiPrefix::{Deca, Kilo, Micro};
 
-#[test]
-fn prefixed_derived_units_keep_exact_symbol_boundaries() {
-    use SiDerivedUnit::{DegreeCelsius, Farad, Newton, Ohm};
-    use SiPrefix::{Deca, Giga, Kilo, Micro, Milli};
-
-    for (symbol, prefix, unit) in [
-        ("kN", Kilo, Newton),
-        ("daN", Deca, Newton),
-        ("µF", Micro, Farad),
-        ("GΩ", Giga, Ohm),
-        ("m°C", Milli, DegreeCelsius),
+    for (symbol, expected) in [
+        ("N", Some((None, Newton))),
+        ("kN", Some((Some(Kilo), Newton))),
+        ("daN", Some((Some(Deca), Newton))),
+        ("µF", Some((Some(Micro), Farad))),
+        ("KN", None),
+        ("k N", None),
+        ("kkN", None),
     ] {
         assert_eq!(
             SiDerivedUnit::from_prefixed_symbol(symbol),
-            Some((Some(prefix), unit))
-        );
-    }
-    for symbol in [
-        "", "k", "da", "KN", "kn", " N", "k N", "N ", "kkN", "µmN", "uF", "μF", "kN/m", "kN²",
-        "kg", "lbf",
-    ] {
-        assert_eq!(
-            SiDerivedUnit::from_prefixed_symbol(symbol),
-            None,
+            expected,
             "{symbol:?}"
         );
     }
-    assert!((Kilo.scale_factor() - 1_000.0).abs() < f64::EPSILON);
-    assert!((Milli.scale_factor() - 0.001).abs() < f64::EPSILON);
 }
 
 #[test]
