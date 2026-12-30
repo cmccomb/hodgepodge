@@ -108,6 +108,13 @@ used here; source text and illustrations are not included in the crate.
   See `DATASETS.md` for scope, source links, naming rules and legacy aliases.
   `iso-countries-source.json` records capture/check metadata and checksums.
 
+## Chess colors
+
+[`chess-colors.tsv`](chess-colors.tsv) lists each side and its opponent.
+[Article 1.2 of the FIDE Laws of Chess](https://handbook.fide.com/chapter/e012023)
+(effective 2023-01-01, checked 2026-12-31) names White and Black in the order
+they first move. Each row pairs one of these names with the other.
+
 ## Platonic solids
 
 [`platonic-solids.tsv`](platonic-solids.tsv) lists the canonical name, faces

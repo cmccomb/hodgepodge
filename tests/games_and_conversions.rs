@@ -2,6 +2,25 @@ use hodgepodge::*;
 use std::collections::HashSet;
 
 #[test]
+fn chess_colors_match_the_two_sides_and_swap_back() {
+    let rows = include_str!("fixtures/chess-colors.tsv").lines();
+    assert_eq!(ChessColor::COUNT, 2);
+    assert_eq!(rows.clone().count(), ChessColor::COUNT);
+    for (&color, row) in ChessColor::ALL.iter().zip(rows) {
+        let (name, opposite) = row.split_once('\t').unwrap();
+        assert_eq!(color.as_str(), name);
+        assert_eq!(color.label(), name);
+        assert_eq!(color.opposite().as_str(), opposite);
+        assert_eq!(color.opposite().opposite(), color);
+    }
+    assert_eq!(ChessColor::INFO.id, "games.chess_color");
+    assert_eq!(
+        ChessColor::INFO.coverage,
+        DatasetCoverage::CompleteConvention
+    );
+}
+
+#[test]
 fn a_standard_deck_has_each_suit_rank_pair_once() {
     let deck = standard_deck();
     assert_eq!(deck.iter().collect::<HashSet<_>>().len(), 52);

@@ -31,6 +31,7 @@ have different names, and muscle types do not enumerate left/right instances.
 | `DiceFace`, `CoinSide` | Six die faces with checked pip conversions; two sides of an ideal coin. |
 | `RockPaperScissors`, `RoundOutcome` | Three-move game, with outcome from the receiving move's perspective. |
 | `ChessPiece` | Six piece types; ordinals remain list positions. Conventional material values are 1/3/3/5/9, with `None` for the king. These values are a teaching convention, not a position evaluation. |
+| `ChessColor` | White then Black, in the order the two sides first move under [FIDE Laws of Chess, Article 1.2](https://handbook.fide.com/chapter/e012023). `opposite()` exchanges the sides. Piece types remain independent of color. |
 | `DnaBase` | A, C, G, T, their symbols, and complementary pairs. No RNA uracil, ambiguity codes, or modified bases. |
 | `AminoAcid` | Twenty standard proteinogenic amino acids and their one- and three-letter codes. No selenocysteine, pyrrolysine, ambiguous residues, or stop codes. `TryFrom<char>` parses one-letter codes; `FromStr` still parses full names. |
 | `Bone` | Conventional adult 206-bone skeleton: 80 axial, 126 appendicular. Left/right bones are individual variants; side, region, and division are explicit. |
@@ -221,7 +222,7 @@ remain enum identifiers, not stable external codes.
 
 ## Dataset relationships and descriptors
 
-All 57 compact enum datasets and the optional `taxonomy::Species` implement
+All 58 compact enum datasets and the optional `taxonomy::Species` implement
 `Dataset::INFO`; inherent `Type::INFO` and the public `DATASETS` slice expose the
 same descriptor. Each descriptor has a qualified ID, scope, coverage category,
 source references with recorded editions/check dates, and a representation

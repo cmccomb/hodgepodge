@@ -180,6 +180,21 @@ allocation. It contains no jokers. Rank ordinals and chess-piece ordinals remain
 list positions; `ChessPiece::material_value()` separately exposes a conventional
 score with `None` for the king.
 
+## Pair a chess side with a piece
+
+Use `ChessColor` to switch sides while keeping the piece type and its material
+value independent of the player.
+
+```rust
+use hodgepodge::{ChessColor, ChessPiece};
+
+let side = ChessColor::White;
+let reply = (side.opposite(), ChessPiece::Knight);
+assert_eq!(reply.0, ChessColor::Black);
+assert_eq!(reply.1.material_value(), Some(3));
+assert_eq!(reply.0.opposite(), side);
+```
+
 ## Work with exact colors
 
 ```rust

@@ -97,6 +97,12 @@ const PLANET: DatasetSource = DatasetSource {
     version: None,
     checked_on: Some("2026-09-19"),
 };
+const FIDE: DatasetSource = DatasetSource {
+    title: "FIDE Laws of Chess, Article 1.2",
+    url: "https://handbook.fide.com/chapter/e012023",
+    version: Some("2023-01-01"),
+    checked_on: Some("2026-12-31"),
+};
 const EU: DatasetSource = DatasetSource {
     title: "European Union country directory",
     url: "https://european-union.europa.eu/principles-countries-history/eu-countries_en",
@@ -385,6 +391,14 @@ describe!(
     "MIT OR Apache-2.0"
 );
 describe!(
+    crate::ChessColor,
+    "games.chess_color",
+    "The two sides in standard chess, ordered White then Black.",
+    CompleteConvention,
+    &[FIDE],
+    "MIT OR Apache-2.0"
+);
+describe!(
     crate::CoinSide,
     "games.coin_side",
     "Heads and tails under the two-outcome coin convention; excludes edge outcomes.",
@@ -559,6 +573,7 @@ pub const DATASETS: &[DatasetInfo] = &[
     crate::Rank::INFO,
     crate::DiceFace::INFO,
     crate::ChessPiece::INFO,
+    crate::ChessColor::INFO,
     crate::CoinSide::INFO,
     crate::RockPaperScissors::INFO,
     crate::RoundOutcome::INFO,
