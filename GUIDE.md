@@ -256,6 +256,20 @@ assert_eq!(
 assert_eq!(SiDerivedUnit::Radian.base_unit_factors().count(), 0);
 ```
 
+### Normalize prefixed readings
+
+Use `from_prefixed_symbol` when a logger can report the same quantity on
+different scales. Check the returned unit against the expected measurement,
+then multiply by `prefix.map_or(1.0, SiPrefix::scale_factor)`.
+
+```sh
+cargo run --quiet --example normalize_force -- 2.5 kN
+cargo run --quiet --example normalize_force -- 2500 N
+```
+
+Both commands print `2500 N`. The force logger checks for `Newton` so a valid
+SI symbol for another quantity, such as `kJ`, still produces an error.
+
 Use [the source notes](DATASETS.md#named-si-derived-units) for conventions on
 angles, photometric units, and Celsius temperatures.
 

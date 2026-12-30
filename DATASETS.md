@@ -296,8 +296,12 @@ Radian and steradian have all-zero base-unit powers. Photometric quantities such
 as luminous flux retain their identity even when written using only base-unit
 powers. Hertz and becquerel share a dimension, as do gray and sievert. Celsius
 intervals share the kelvin scale, while converting absolute temperatures also
-requires the Celsius offset. `SiDerivedUnit` covers these dimensions and the
-exact published symbols. Prefixes and compound expressions have separate syntax.
+requires the Celsius offset.
+
+`from_prefixed_symbol()` recognizes a bare Table 4 symbol or one SI prefix
+attached directly to it, as specified in the SI Brochure, chapter 3. It returns
+the optional prefix and the named unit separately. For `m°C`, prefix scaling
+gives a reading in degrees Celsius. Conversion to kelvins is a separate step.
 
 ## Country and area codes
 

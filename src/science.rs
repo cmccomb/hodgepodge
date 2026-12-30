@@ -579,6 +579,11 @@ impl SiPrefix {
     pub const fn exponent(self) -> i8 {
         self as i8
     }
+    /// Returns the factor that converts a value to the corresponding unprefixed unit.
+    #[must_use]
+    pub fn scale_factor(self) -> f64 {
+        10.0_f64.powi(i32::from(self.exponent()))
+    }
     /// Returns the exact SI symbol; micro is U+00B5, not ASCII u.
     #[must_use]
     pub const fn symbol(self) -> &'static str {
@@ -830,6 +835,31 @@ impl SiDerivedUnit {
             .iter()
             .copied()
             .find(|unit| unit.symbol() == symbol)
+    }
+
+    /// Looks up a named SI derived unit with an optional SI prefix.
+    ///
+    /// The symbols are case-sensitive. The prefix attaches directly to the unit.
+    /// An exact unit symbol returns `None` for the prefix.
+    ///
+    /// ```
+    /// use hodgepodge::{SiDerivedUnit, SiPrefix};
+    ///
+    /// let (prefix, unit) = SiDerivedUnit::from_prefixed_symbol("kN").unwrap();
+    /// assert_eq!((prefix, unit), (Some(SiPrefix::Kilo), SiDerivedUnit::Newton));
+    /// assert_eq!(2.5 * prefix.map_or(1.0, SiPrefix::scale_factor), 2500.0);
+    /// assert_eq!(SiDerivedUnit::from_prefixed_symbol("N"), Some((None, unit)));
+    /// ```
+    #[must_use]
+    pub fn from_prefixed_symbol(symbol: &str) -> Option<(Option<SiPrefix>, Self)> {
+        if let Some(unit) = Self::from_symbol(symbol) {
+            return Some((None, unit));
+        }
+        SiPrefix::ALL.iter().copied().find_map(|prefix| {
+            let unit_symbol = symbol.strip_prefix(prefix.symbol())?;
+            let unit = Self::from_symbol(unit_symbol)?;
+            Some((Some(prefix), unit))
+        })
     }
 
     /// Returns the associated derived quantities from the source table.
