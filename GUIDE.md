@@ -52,6 +52,27 @@ assert_eq!(GeologicEpoch::Holocene.period(), GeologicPeriod::Quaternary);
 # Ok::<(), hodgepodge::ParseEnumError>(())
 ```
 
+## Explore a solid and its dual
+
+Each square face of the cube corresponds to a vertex of the octahedron.
+The four corners of that square correspond to the four triangular faces
+meeting at that vertex.
+
+```rust
+use hodgepodge::PlatonicSolid;
+
+let cube = PlatonicSolid::Cube;
+let dual = cube.dual();
+assert_eq!(dual, PlatonicSolid::Octahedron);
+assert_eq!(dual.vertex_count(), cube.face_count());
+assert_eq!(dual.faces_per_vertex(), cube.sides_per_face());
+
+for solid in PlatonicSolid::ALL {
+    // Euler's formula, rearranged to keep unsigned arithmetic nonnegative.
+    assert_eq!(solid.vertex_count() + solid.face_count(), solid.edge_count() + 2);
+}
+```
+
 ## Explore the animal tree
 
 Enable `taxonomy` to navigate **80,868 animal species across 21 phyla**, with

@@ -85,6 +85,12 @@ const ELEMENT: DatasetSource = DatasetSource {
     version: Some("2024"),
     checked_on: Some("2026-09-19"),
 };
+const PLATONIC_SOLIDS: DatasetSource = DatasetSource {
+    title: "Euclid's Elements, Book XIII, Proposition 18",
+    url: "https://mathcs.clarku.edu/~djoyce/elements/bookXIII/propXIII18.html",
+    version: None,
+    checked_on: Some("2026-12-29"),
+};
 const PLANET: DatasetSource = DatasetSource {
     title: "NASA planets",
     url: "https://science.nasa.gov/solar-system/planets/",
@@ -251,6 +257,14 @@ describe!(
     "The seven SI base quantities and their corresponding base units.",
     CompleteSnapshot,
     &[SI],
+    "MIT OR Apache-2.0"
+);
+describe!(
+    crate::PlatonicSolid,
+    "geometry.platonic_solid",
+    "The five convex regular polyhedra, with incidence counts and combinatorial duals.",
+    CompleteConvention,
+    &[PLATONIC_SOLIDS],
     "MIT OR Apache-2.0"
 );
 describe!(
@@ -527,6 +541,7 @@ pub const DATASETS: &[DatasetInfo] = &[
     crate::SiBaseUnit::INFO,
     crate::Planet::INFO,
     crate::Element::INFO,
+    crate::PlatonicSolid::INFO,
     crate::Direction::INFO,
     crate::Continent::INFO,
     crate::Ocean::INFO,

@@ -18,13 +18,13 @@
 //! assert_eq!(lion.taxon().lineage()[0].scientific_name(), "Eukaryota");
 //! ```
 //!
-//! [`Species`](crate::taxonomy::Species) implements the common [`Dataset`] contract.
+//! [`Species`] implements the common [`Dataset`](crate::Dataset) contract.
 //! Hierarchical aliases are real enum variants and can appear in patterns.
 //! Paths use the principal ranks; the full record retains intermediate ranks.
 //! Missing source ranks are skipped, and duplicate group names gain source-ID
 //! suffixes. Group modules expose a `TAXON` constant for metadata and traversal.
-//! The kingdom is available as [`animalia`](crate::taxonomy::animalia) or
-//! [`eukaryota::animalia`](crate::taxonomy::eukaryota::animalia).
+//! The kingdom is available as [`animalia`] or
+//! [`eukaryota::animalia`].
 //!
 //! The extracted classification is CC BY 4.0, attributed in the bundled
 //! `data/taxonomy/NOTICE.md`; Wikidata fields are CC0. See that notice and the

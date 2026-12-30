@@ -19,6 +19,7 @@ have different names, and muscle types do not enumerate left/right instances.
 | `Direction` | Four cardinal directions, opposites, and clockwise bearings in degrees from North. |
 | `Country` | Legacy illustrative list including historical names and aliases, such as both Myanmar and Burma. Not an ISO registry or a unique count of sovereign states. |
 | `Element` | 118 elements, atomic numbers, and chemical symbols. Existing identifiers `Aluminum`, `Cesium`, and `Wolfram` remain; Wolfram is tungsten (`W`). Atomic weights are not supplied. |
+| `PlatonicSolid` | The five convex regular polyhedra, ordered by increasing face count. Counts describe faces, edges, vertices, sides per face and faces per vertex. `dual()` exchanges vertices and faces. |
 | `Planet` | Eight solar-system planets, Mercury–Neptune, with one-based orbital order. Pluto is excluded as a dwarf planet. |
 | `PrefixLarge`, `PrefixSmall` | All 24 SI prefixes including the four 2022 additions; case-sensitive symbols and signed exponents. Existing small-prefix discriminants remain positive magnitudes. Micro's symbol is `µ` (U+00B5). |
 | `Unit` | Seven physical quantity categories and an SI unit symbol for each. These categories are not the seven SI base quantities; volume uses `m³` and plane angle uses `rad`. |
@@ -175,6 +176,15 @@ hyoid, 26 vertebral-column bones, 25 thoracic-cage bones, four pectoral-girdle
 bones, six upper-limb long bones, 54 hand bones, two hip bones, eight remaining
 lower-limb bones, and 52 foot bones.
 
+## Platonic solids
+
+The classification in [Euclid, Book XIII, Proposition 18](https://mathcs.clarku.edu/~djoyce/elements/bookXIII/propXIII18.html)
+gives the five convex regular polyhedra. `Cube` is the canonical name for the
+regular hexahedron. `Hexahedron` is not a second entry or a parsing alias.
+The dataset describes incidence and duality and omits coordinates and meshes.
+The [fixture notes](tests/fixtures/README.md#platonic-solids) derive the counts
+from face shape and vertex degree.
+
 ## Geologic conventions
 
 The time enums use the named divisions in the dated ICS chart. Lower/Upper
@@ -211,7 +221,7 @@ remain enum identifiers, not stable external codes.
 
 ## Dataset relationships and descriptors
 
-All 56 compact enum datasets and the optional `taxonomy::Species` implement
+All 57 compact enum datasets and the optional `taxonomy::Species` implement
 `Dataset::INFO`; inherent `Type::INFO` and the public `DATASETS` slice expose the
 same descriptor. Each descriptor has a qualified ID, scope, coverage category,
 source references with recorded editions/check dates, and a representation

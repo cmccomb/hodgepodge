@@ -107,3 +107,21 @@ used here; source text and illustrations are not included in the crate.
   are supplemented with Taiwan from the W3C Locations Extension ISO table.
   See `DATASETS.md` for scope, source links, naming rules and legacy aliases.
   `iso-countries-source.json` records capture/check metadata and checksums.
+
+## Platonic solids
+
+[`platonic-solids.tsv`](platonic-solids.tsv) lists the canonical name, faces
+(F), edges (E), vertices (V), sides per face (p), faces per vertex (q) and dual.
+[Euclid, Book XIII, Proposition 18](https://mathcs.clarku.edu/~djoyce/elements/bookXIII/propXIII18.html)
+gives the five-solid scope (checked 2026-12-29).
+
+To reconstruct the rows independently, use the regular face and the number of
+faces around a vertex. These give (p, q) = (3, 3) for the tetrahedron, (4, 3)
+for the cube, (3, 4) for the octahedron, (5, 3) for the dodecahedron and (3, 5)
+for the icosahedron. The angle sum at a convex vertex must be below 360 degrees,
+so q(p − 2) < 2p. These exhaust the integer pairs with p, q ≥ 3.
+
+Each edge borders two faces and has two endpoints, so pF = 2E = qV. Substituting
+in V − E + F = 2 gives E = 2pq / (2p + 2q − pq). Compute F = 2E/p and V = 2E/q
+for each row. Duality exchanges faces with vertices and swaps (p, q), fixing
+the tetrahedron and pairing the other four solids as shown in the table.
