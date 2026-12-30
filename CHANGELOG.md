@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.2 — 2026-12-30
+
+- Add `PlatonicSolid`, a dataset of the five convex regular polyhedra with face,
+  edge, and vertex counts, sides per face, faces per vertex, and duals.
+- Fix taxonomy documentation links and keep strict Clippy checks passing on
+  stable Rust.
+
 ## 0.4.1 — 2026-09-20
 
 - Use explicit versioned documentation links in the concise README so the guide,
