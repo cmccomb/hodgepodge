@@ -21,6 +21,13 @@ all-feature tests plus documentation examples. CI runs the full suite on stable
 and the MSRV, with compilation checks on beta/nightly. Source fixtures run offline
 from a repository checkout.
 
+Regenerate the dataset index after editing the registry or dataset metadata.
+CI compares the generated index with the checked-in file.
+
+```sh
+cargo run --quiet --example dataset_index --features taxonomy > DATASET_INDEX.md.tmp &&
+  mv DATASET_INDEX.md.tmp DATASET_INDEX.md
+```
 
 ## Releases
 

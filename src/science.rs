@@ -737,6 +737,136 @@ impl SiBaseUnit {
             .find(|unit| unit.symbol() == symbol)
     }
 }
+
+dataset_enum! {
+    /// The 22 SI derived units with special names and symbols in the BIPM SI Brochure, Table 4.
+    ///
+    /// Unit identity is independent of the base-unit exponents. For example,
+    /// hertz measures frequency and becquerel measures radionuclide activity.
+    pub enum SiDerivedUnit {
+        Radian,
+        Steradian,
+        Hertz,
+        Newton,
+        Pascal,
+        Joule,
+        Watt,
+        Coulomb,
+        Volt,
+        Farad,
+        Ohm,
+        Siemens,
+        Weber,
+        Tesla,
+        Henry,
+        DegreeCelsius => "Degree Celsius",
+        Lumen,
+        Lux,
+        Becquerel,
+        Gray,
+        Sievert,
+        Katal,
+    }
+}
+
+struct DerivedUnitDefinition {
+    symbol: &'static str,
+    quantity_label: &'static str,
+    // Powers of s, m, kg, A, K, mol, and cd.
+    exponents: [i8; 7],
+}
+
+impl SiDerivedUnit {
+    const fn definition(self) -> DerivedUnitDefinition {
+        let (symbol, quantity_label, exponents) = match self {
+            Self::Radian => ("rad", "plane angle", [0, 0, 0, 0, 0, 0, 0]),
+            Self::Steradian => ("sr", "solid angle", [0, 0, 0, 0, 0, 0, 0]),
+            Self::Hertz => ("Hz", "frequency", [-1, 0, 0, 0, 0, 0, 0]),
+            Self::Newton => ("N", "force", [-2, 1, 1, 0, 0, 0, 0]),
+            Self::Pascal => ("Pa", "pressure, stress", [-2, -1, 1, 0, 0, 0, 0]),
+            Self::Joule => ("J", "energy, work, amount of heat", [-2, 2, 1, 0, 0, 0, 0]),
+            Self::Watt => ("W", "power, radiant flux", [-3, 2, 1, 0, 0, 0, 0]),
+            Self::Coulomb => ("C", "electric charge", [1, 0, 0, 1, 0, 0, 0]),
+            Self::Volt => (
+                "V",
+                "electric potential difference",
+                [-3, 2, 1, -1, 0, 0, 0],
+            ),
+            Self::Farad => ("F", "capacitance", [4, -2, -1, 2, 0, 0, 0]),
+            Self::Ohm => ("Ω", "electric resistance", [-3, 2, 1, -2, 0, 0, 0]),
+            Self::Siemens => ("S", "electric conductance", [3, -2, -1, 2, 0, 0, 0]),
+            Self::Weber => ("Wb", "magnetic flux", [-2, 2, 1, -1, 0, 0, 0]),
+            Self::Tesla => ("T", "magnetic flux density", [-2, 0, 1, -1, 0, 0, 0]),
+            Self::Henry => ("H", "inductance", [-2, 2, 1, -2, 0, 0, 0]),
+            Self::DegreeCelsius => ("°C", "Celsius temperature", [0, 0, 0, 0, 1, 0, 0]),
+            Self::Lumen => ("lm", "luminous flux", [0, 0, 0, 0, 0, 0, 1]),
+            Self::Lux => ("lx", "illuminance", [0, -2, 0, 0, 0, 0, 1]),
+            Self::Becquerel => (
+                "Bq",
+                "activity referred to a radionuclide",
+                [-1, 0, 0, 0, 0, 0, 0],
+            ),
+            Self::Gray => ("Gy", "absorbed dose, kerma", [-2, 2, 0, 0, 0, 0, 0]),
+            Self::Sievert => ("Sv", "dose equivalent", [-2, 2, 0, 0, 0, 0, 0]),
+            Self::Katal => ("kat", "catalytic activity", [-1, 0, 0, 0, 0, 1, 0]),
+        };
+        DerivedUnitDefinition {
+            symbol,
+            quantity_label,
+            exponents,
+        }
+    }
+
+    /// Returns the exact case-sensitive SI symbol.
+    #[must_use]
+    pub const fn symbol(self) -> &'static str {
+        self.definition().symbol
+    }
+
+    /// Looks up an exact SI derived-unit symbol without trimming or parsing prefixes.
+    #[must_use]
+    pub fn from_symbol(symbol: &str) -> Option<Self> {
+        Self::ALL
+            .iter()
+            .copied()
+            .find(|unit| unit.symbol() == symbol)
+    }
+
+    /// Returns the associated derived quantities from the source table.
+    #[must_use]
+    pub const fn quantity_label(self) -> &'static str {
+        self.definition().quantity_label
+    }
+
+    /// Returns the signed power of a base unit, or zero if it is absent.
+    ///
+    /// All powers are zero for the radian and steradian. For photometric units,
+    /// the dimensionless steradian contributes no additional base-unit power.
+    /// The degree Celsius has a kelvin power of one. Its absolute temperature
+    /// offset is separate from its dimension.
+    #[must_use]
+    pub const fn base_unit_exponent(self, unit: SiBaseUnit) -> i8 {
+        let index = match unit {
+            SiBaseUnit::Second => 0,
+            SiBaseUnit::Metre => 1,
+            SiBaseUnit::Kilogram => 2,
+            SiBaseUnit::Ampere => 3,
+            SiBaseUnit::Kelvin => 4,
+            SiBaseUnit::Mole => 5,
+            SiBaseUnit::Candela => 6,
+        };
+        self.definition().exponents[index]
+    }
+
+    /// Enumerates nonzero base-unit powers in [`SiBaseUnit::ALL`] order.
+    pub fn base_unit_factors(self) -> impl DoubleEndedIterator<Item = (SiBaseUnit, i8)> {
+        SiBaseUnit::ALL.iter().copied().filter_map(move |unit| {
+            let exponent = self.base_unit_exponent(unit);
+            (exponent != 0).then_some((unit, exponent))
+        })
+    }
+}
+
 impl Unit {
     /// Returns a corresponding base quantity when this legacy category has one.
     /// Volume, angle and energy are derived quantities and return None.

@@ -35,9 +35,7 @@
 //!
 //! ## Dataset scope
 //!
-//! Reference fixtures cover chemistry, geography, anatomy, ecology, and geologic
-//! time. Bone counts use the conventional 206-bone adult skeleton; muscle names
-//! are a teaching selection. Consult each enum's documentation for its scope.
+//! Browse the [dataset index](metadata) for counts, scope, and sources by subject.
 //!
 //! ## Feature-gated helpers
 //!

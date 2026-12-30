@@ -1,0 +1,22 @@
+Radian	rad	plane angle	1
+Steradian	sr	solid angle	1
+Hertz	Hz	frequency	s^-1
+Newton	N	force	kg^1 m^1 s^-2
+Pascal	Pa	pressure, stress	kg^1 m^-1 s^-2
+Joule	J	energy, work, amount of heat	kg^1 m^2 s^-2
+Watt	W	power, radiant flux	kg^1 m^2 s^-3
+Coulomb	C	electric charge	A^1 s^1
+Volt	V	electric potential difference	kg^1 m^2 s^-3 A^-1
+Farad	F	capacitance	kg^-1 m^-2 s^4 A^2
+Ohm	Ω	electric resistance	kg^1 m^2 s^-3 A^-2
+Siemens	S	electric conductance	kg^-1 m^-2 s^3 A^2
+Weber	Wb	magnetic flux	kg^1 m^2 s^-2 A^-1
+Tesla	T	magnetic flux density	kg^1 s^-2 A^-1
+Henry	H	inductance	kg^1 m^2 s^-2 A^-2
+DegreeCelsius	°C	Celsius temperature	K^1
+Lumen	lm	luminous flux	cd^1
+Lux	lx	illuminance	cd^1 m^-2
+Becquerel	Bq	activity referred to a radionuclide	s^-1
+Gray	Gy	absorbed dose, kerma	m^2 s^-2
+Sievert	Sv	dose equivalent	m^2 s^-2
+Katal	kat	catalytic activity	mol^1 s^-1

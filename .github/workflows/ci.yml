@@ -73,6 +73,10 @@ jobs:
           cargo run --example deal_cards --features rand
           cargo run --example explore_datasets
           cargo run --example taxonomy_browser --features taxonomy > "$RUNNER_TEMP/animals.html"
+      - name: Check generated dataset index
+        run: |
+          cargo run --quiet --example dataset_index --features taxonomy > "$RUNNER_TEMP/dataset-index.md"
+          diff -u DATASET_INDEX.md "$RUNNER_TEMP/dataset-index.md"
       - name: Verify release package
         run: |
           cargo package --all-features

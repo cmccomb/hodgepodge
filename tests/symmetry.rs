@@ -1,5 +1,67 @@
 use hodgepodge::*;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
+
+#[test]
+fn named_si_derived_units_match_bipm_table() {
+    let mut reference_units = Vec::new();
+    for row in include_str!("fixtures/si-derived-units.tsv").lines() {
+        let [name, symbol, quantity, factors]: [&str; 4] =
+            row.split('\t').collect::<Vec<_>>().try_into().unwrap();
+        let unit: SiDerivedUnit = name.parse().unwrap();
+        reference_units.push(unit);
+        assert_eq!(unit.symbol(), symbol, "{name}");
+        assert_eq!(SiDerivedUnit::from_symbol(symbol), Some(unit));
+        assert_eq!(unit.quantity_label(), quantity, "{name}");
+
+        let expected: HashMap<SiBaseUnit, i8> = factors
+            .split_whitespace()
+            .filter(|factor| *factor != "1")
+            .map(|factor| {
+                let (symbol, exponent) = factor.split_once('^').unwrap();
+                let base = SiBaseUnit::from_symbol(symbol).unwrap();
+                (base, exponent.parse().unwrap())
+            })
+            .collect();
+        for &base in SiBaseUnit::ALL {
+            assert_eq!(
+                unit.base_unit_exponent(base),
+                expected.get(&base).copied().unwrap_or(0),
+                "{name}, {base}"
+            );
+        }
+        let ordered_factors: Vec<_> = SiBaseUnit::ALL
+            .iter()
+            .filter_map(|base| expected.get(base).map(|&power| (*base, power)))
+            .collect();
+        assert_eq!(
+            unit.base_unit_factors().collect::<Vec<_>>(),
+            ordered_factors
+        );
+    }
+    assert_eq!(reference_units, SiDerivedUnit::ALL);
+    assert_eq!(reference_units.len(), 22);
+}
+
+#[test]
+fn named_si_derived_units_preserve_identity_and_symbol_boundaries() {
+    for (first, second) in [
+        (SiDerivedUnit::Radian, SiDerivedUnit::Steradian),
+        (SiDerivedUnit::Hertz, SiDerivedUnit::Becquerel),
+        (SiDerivedUnit::Gray, SiDerivedUnit::Sievert),
+    ] {
+        assert_ne!(first, second);
+        assert_ne!(first.quantity_label(), second.quantity_label());
+        assert!(first.base_unit_factors().eq(second.base_unit_factors()));
+    }
+    assert_eq!(SiDerivedUnit::from_symbol("Ω"), Some(SiDerivedUnit::Ohm));
+    assert_eq!(
+        SiDerivedUnit::from_symbol("°C"),
+        Some(SiDerivedUnit::DegreeCelsius)
+    );
+    for symbol in ["", "N ", "hz", "kPa", "Pa s", "K", "Newton", "degC"] {
+        assert_eq!(SiDerivedUnit::from_symbol(symbol), None, "{symbol:?}");
+    }
+}
 
 #[test]
 fn checked_numbers_accept_exactly_the_documented_values() {

@@ -238,6 +238,27 @@ Every enum dataset has `INFO`, also available through `Dataset::INFO` and the
 of the shipped representation. A curated selection is explicitly distinguished
 from a complete table or a compatibility list.
 
+## Look up named SI derived units
+
+Look up an exact, case-sensitive symbol. The base-unit factors describe the
+dimension and follow `SiBaseUnit::ALL` order.
+
+```rust
+use hodgepodge::{SiBaseUnit, SiDerivedUnit};
+
+let newton = SiDerivedUnit::from_symbol("N").unwrap();
+assert_eq!(newton.quantity_label(), "force");
+assert_eq!(newton.base_unit_exponent(SiBaseUnit::Second), -2);
+assert_eq!(
+    newton.base_unit_factors().collect::<Vec<_>>(),
+    [(SiBaseUnit::Second, -2), (SiBaseUnit::Metre, 1), (SiBaseUnit::Kilogram, 1)],
+);
+assert_eq!(SiDerivedUnit::Radian.base_unit_factors().count(), 0);
+```
+
+Use [the source notes](DATASETS.md#named-si-derived-units) for conventions on
+angles, photometric units, and Celsius temperatures.
+
 ## Runnable examples
 
 ```sh

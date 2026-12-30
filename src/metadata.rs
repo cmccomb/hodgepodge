@@ -1,4 +1,9 @@
 //! Provenance and scope shared by the library's enum datasets.
+//!
+#![doc = include_str!("../DATASET_INDEX.md")]
+
+#[path = "dataset_registry.rs"]
+mod dataset_registry;
 
 /// How completely a dataset covers its stated scope, not the wider real world.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
@@ -78,6 +83,12 @@ const SI: DatasetSource = DatasetSource {
     url: "https://www.bipm.org/en/measurement-units/si-base-units",
     version: None,
     checked_on: Some("2026-09-20"),
+};
+const SI_DERIVED: DatasetSource = DatasetSource {
+    title: "BIPM SI Brochure, Table 4",
+    url: "https://doi.org/10.59161/AUEZ1291",
+    version: Some("9th edition, v4.01, June 2026"),
+    checked_on: Some("2026-12-30"),
 };
 const ELEMENT: DatasetSource = DatasetSource {
     title: "CIAAW Standard Atomic Weights",
@@ -258,6 +269,14 @@ describe!(
     CompleteSnapshot,
     &[SI],
     "MIT OR Apache-2.0"
+);
+describe!(
+    crate::SiDerivedUnit,
+    "science.si_derived_unit",
+    "The 22 named SI derived units in Table 4 with symbols, quantity labels, and base-unit powers.",
+    CompleteSnapshot,
+    &[SI_DERIVED],
+    "(MIT OR Apache-2.0) AND CC-BY-4.0"
 );
 describe!(
     crate::PlatonicSolid,
@@ -525,66 +544,14 @@ describe!(
 #[cfg(feature = "taxonomy")]
 describe!(crate::taxonomy::Species, "taxonomy.species", "Selected animal species and their source ancestry; explicitly extant COL records with unambiguous exact Wikidata matches and English Wikipedia sitelinks; not representative or complete Animalia coverage.", CuratedSelection, &[COL, WIKIDATA], "(MIT OR Apache-2.0) AND CC-BY-4.0");
 
-/// Descriptors for all enum datasets enabled in this build.
-/// Helper structs, errors and metadata types are not separate datasets.
-pub const DATASETS: &[DatasetInfo] = &[
-    crate::ROYGBIV::INFO,
-    crate::CMYK::INFO,
-    crate::RGB::INFO,
-    crate::CSS::INFO,
-    crate::Unit::INFO,
-    crate::TaxonomicRank::INFO,
-    crate::PrefixLarge::INFO,
-    crate::PrefixSmall::INFO,
-    crate::SiPrefix::INFO,
-    crate::SiBaseQuantity::INFO,
-    crate::SiBaseUnit::INFO,
-    crate::Planet::INFO,
-    crate::Element::INFO,
-    crate::PlatonicSolid::INFO,
-    crate::Direction::INFO,
-    crate::Continent::INFO,
-    crate::Ocean::INFO,
-    crate::EU::INFO,
-    crate::States::INFO,
-    crate::CanadianProvince::INFO,
-    crate::Country::INFO,
-    crate::IsoCountry::INFO,
-    crate::Day::INFO,
-    crate::Month::INFO,
-    crate::Season::INFO,
-    crate::Hemisphere::INFO,
-    crate::Quarter::INFO,
-    crate::Suit::INFO,
-    crate::Rank::INFO,
-    crate::DiceFace::INFO,
-    crate::ChessPiece::INFO,
-    crate::CoinSide::INFO,
-    crate::RockPaperScissors::INFO,
-    crate::RoundOutcome::INFO,
-    crate::BetterThanRust::INFO,
-    crate::Medal::INFO,
-    crate::Ordinal::INFO,
-    crate::DnaBase::INFO,
-    crate::RnaBase::INFO,
-    crate::AminoAcid::INFO,
-    crate::Codon::INFO,
-    crate::BodySide::INFO,
-    crate::SkeletalDivision::INFO,
-    crate::BoneRegion::INFO,
-    crate::Bone::INFO,
-    crate::Muscle::INFO,
-    crate::MuscleRegion::INFO,
-    crate::Biome::INFO,
-    crate::RockClass::INFO,
-    crate::Rock::INFO,
-    crate::EarthLayer::INFO,
-    crate::AtmosphereLayer::INFO,
-    crate::GeologicEon::INFO,
-    crate::GeologicEra::INFO,
-    crate::GeologicPeriod::INFO,
-    crate::GeologicEpoch::INFO,
-    crate::InfernoCircle::INFO,
-    #[cfg(feature = "taxonomy")]
-    crate::taxonomy::Species::INFO,
-];
+macro_rules! register_datasets {
+    ($($module:ident: $heading:literal { $($(#[$feature:meta])* $dataset:ident),+ })+) => {
+        /// Descriptors for all enum datasets enabled in this build.
+        /// Helper structs, errors and metadata types are not separate datasets.
+        pub const DATASETS: &[DatasetInfo] = &[
+            $($($(#[$feature])* crate::$module::$dataset::INFO,)+)+
+        ];
+    };
+}
+
+dataset_registry::dataset_registry!(register_datasets);

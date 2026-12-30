@@ -125,3 +125,12 @@ Each edge borders two faces and has two endpoints, so pF = 2E = qV. Substituting
 in V − E + F = 2 gives E = 2pq / (2p + 2q − pq). Compute F = 2E/p and V = 2E/q
 for each row. Duality exchanges faces with vertices and swaps (p, q), fixing
 the tetrahedron and pairing the other four solids as shown in the table.
+
+## Named SI derived units
+
+`si-derived-units.tsv` records Table 4 of the BIPM *SI Brochure*, 9th edition,
+[version 4.01, June 2026, pp. 133–134](https://www.bipm.org/documents/20126/41483022/SI-Brochure-9-EN.pdf/2d2b50bf-f2b4-9661-f402-5f9d66e4b507?version=7.0).
+The rows use Rust variant names and ASCII exponent notation. In the fixture,
+`1` means that all base-unit powers are zero. Lumen and lux absorb the
+dimensionless steradian into those powers. Source data by BIPM, licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

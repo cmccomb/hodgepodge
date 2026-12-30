@@ -5,10 +5,12 @@
 # hodgepodge
 
 Ready-made Rust datasets for teaching, prototypes, simulations, and test fixtures.
-**57 compact enums** cover colors, chemistry, anatomy, biology, geography,
+**58 compact enums** cover colors, chemistry, anatomy, biology, geography,
 geometry, geologic time, calendars, and games. Optional taxonomy adds **80,868 animal species**.
 
 Rust **1.71+**. No default dependencies.
+
+[Browse the dataset index](https://github.com/cmccomb/hodgepodge/blob/main/DATASET_INDEX.md) for counts, scope, and sources.
 
 ## Quick start
 
@@ -76,5 +78,7 @@ the download even when disabled. For persistent taxonomy identity, use
 - [Migration guide](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/MIGRATION.md) and [changelog](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/CHANGELOG.md)
 - [Runnable examples](https://github.com/cmccomb/hodgepodge/tree/v0.4.2/examples) and [contributing](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/CONTRIBUTING.md)
 
-Software: **MIT OR Apache-2.0**. Taxonomy classification: **CC BY 4.0**;
-Wikidata enrichment: **CC0**. Retain the bundled [attribution](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/data/taxonomy/NOTICE.md).
+Software is licensed under **MIT OR Apache-2.0**. The Catalogue of Life classification
+and BIPM derived-unit data are **CC BY 4.0**. Wikidata enrichment is **CC0**.
+See the [taxonomy attribution](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/data/taxonomy/NOTICE.md)
+and [BIPM SI Brochure](https://doi.org/10.59161/AUEZ1291).

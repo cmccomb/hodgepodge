@@ -79,3 +79,7 @@ required-features = ["rand"]
 [[example]]
 name = "taxonomy_browser"
 required-features = ["taxonomy"]
+
+[[example]]
+name = "dataset_index"
+required-features = ["taxonomy"]

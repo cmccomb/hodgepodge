@@ -6,7 +6,9 @@ Counts describe the declared dataset under the conventions below. They are not
 necessarily counts of distinct real-world entities: for example, CSS aliases
 have different names, and muscle types do not enumerate left/right instances.
 
-## Scope
+## Dataset conventions
+
+See the [dataset index](DATASET_INDEX.md) for the full list, counts, and sources.
 
 | Dataset | Scope and metadata |
 | --- | --- |
@@ -221,7 +223,7 @@ remain enum identifiers, not stable external codes.
 
 ## Dataset relationships and descriptors
 
-All 57 compact enum datasets and the optional `taxonomy::Species` implement
+All 58 compact enum datasets and the optional `taxonomy::Species` implement
 `Dataset::INFO`; inherent `Type::INFO` and the public `DATASETS` slice expose the
 same descriptor. Each descriptor has a qualified ID, scope, coverage category,
 source references with recorded editions/check dates, and a representation
@@ -280,6 +282,22 @@ uses gram conventions rather than mechanically prefixing the symbol kg.
 
 Sources: BIPM [base units](https://www.bipm.org/en/measurement-units/si-base-units)
 and [prefixes](https://www.bipm.org/en/measurement-units/si-prefixes), checked 2026-09-20.
+
+## Named SI derived units
+
+`SiDerivedUnit` covers the 22 special names and symbols in Table 4 of the Bureau
+International des Poids et Mesures (BIPM), *The International System of Units (SI)*,
+9th edition, version 4.01 (June 2026). The dataset adapts the source table's unit
+names, symbols, and quantity labels to Rust and expresses dimensions as signed
+base-unit powers. [Source brochure](https://doi.org/10.59161/AUEZ1291) ·
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+Radian and steradian have all-zero base-unit powers. Photometric quantities such
+as luminous flux retain their identity even when written using only base-unit
+powers. Hertz and becquerel share a dimension, as do gray and sievert. Celsius
+intervals share the kelvin scale, while converting absolute temperatures also
+requires the Celsius offset. `SiDerivedUnit` covers these dimensions and the
+exact published symbols. Prefixes and compound expressions have separate syntax.
 
 ## Country and area codes
 
