@@ -125,3 +125,9 @@ Each edge borders two faces and has two endpoints, so pF = 2E = qV. Substituting
 in V − E + F = 2 gives E = 2pq / (2p + 2q − pq). Compute F = 2E/p and V = 2E/q
 for each row. Duality exchanges faces with vertices and swaps (p, q), fixing
 the tetrahedron and pairing the other four solids as shown in the table.
+
+## Standard deck
+
+[`deck-order.tsv`](deck-order.tsv) lists the suit order on the first row and the
+rank order within each suit on the second. It records the deck convention
+documented in [hodgepodge 0.4.2](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/DATASETS.md).
