@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 — 2026-12-31
+
+- Add `ChessColor::{White, Black}` and `opposite()` for switching sides.
+- Add feature-free `Card::ALL` and `Card::COUNT` for the 52-card deck, in the
+  same order as `standard_deck()`.
+
 ## 0.4.2 — 2026-12-30
 
 - Add `PlatonicSolid`, a dataset of the five convex regular polyhedra with face,

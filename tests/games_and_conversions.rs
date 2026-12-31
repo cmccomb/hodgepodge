@@ -46,6 +46,25 @@ fn a_standard_deck_has_each_suit_rank_pair_once() {
 }
 
 #[test]
+fn card_constants_follow_the_standard_deck_order() {
+    let mut rows = include_str!("fixtures/deck-order.tsv").lines();
+    let suits = rows.next().unwrap().split('\t');
+    let ranks = rows.next().unwrap().split('\t');
+    let ranks_per_suit = ranks.clone().count();
+
+    assert_eq!(Card::COUNT, 52);
+    assert_eq!(suits.clone().count() * ranks_per_suit, Card::COUNT);
+    assert_eq!(Card::ALL, standard_deck().as_slice());
+    for (suit_index, suit) in suits.enumerate() {
+        for (rank_index, rank) in ranks.clone().enumerate() {
+            let card = Card::ALL[suit_index * ranks_per_suit + rank_index];
+            assert_eq!(card.suit.as_str(), suit);
+            assert_eq!(card.rank.as_str(), rank);
+        }
+    }
+}
+
+#[test]
 fn rock_paper_scissors_covers_all_nine_matchups() {
     use RockPaperScissors::{Paper, Rock, Scissors};
     use RoundOutcome::{Draw, Loss, Win};
