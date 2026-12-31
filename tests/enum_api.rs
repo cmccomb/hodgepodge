@@ -29,6 +29,7 @@ macro_rules! all_datasets {
         $check::<Rank>();
         $check::<DiceFace>();
         $check::<ChessPiece>();
+        $check::<ChessColor>();
         $check::<BetterThanRust>();
         $check::<Medal>();
         $check::<Ordinal>();
@@ -193,7 +194,7 @@ fn every_dataset_has_explicit_provenance_and_unique_identity() {
     all_datasets!(check);
     let ids: std::collections::HashSet<_> = DATASETS.iter().map(|info| info.id).collect();
     assert_eq!(ids.len(), DATASETS.len());
-    assert_eq!(DATASETS.len(), 57 + usize::from(cfg!(feature = "taxonomy")));
+    assert_eq!(DATASETS.len(), 58 + usize::from(cfg!(feature = "taxonomy")));
     assert_eq!(Country::INFO.coverage, DatasetCoverage::LegacyIllustration);
     assert_eq!(Muscle::INFO.coverage, DatasetCoverage::CuratedSelection);
 }

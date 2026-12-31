@@ -170,6 +170,22 @@ mod test_chess_piece {
     }
 }
 
+dataset_enum! {
+    /// The two sides in standard chess, in first-move order.
+    pub enum ChessColor { White, Black }
+}
+
+impl ChessColor {
+    /// Returns the other player's color.
+    #[must_use]
+    pub const fn opposite(self) -> Self {
+        match self {
+            Self::White => Self::Black,
+            Self::Black => Self::White,
+        }
+    }
+}
+
 /// One card in a standard 52-card deck, without jokers.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
