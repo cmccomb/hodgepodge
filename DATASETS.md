@@ -27,7 +27,7 @@ have different names, and muscle types do not enumerate left/right instances.
 | `taxonomy::Species`, `taxonomy::Taxon` (optional) | One enum for 80,868 selected species, with hierarchical aliases and the common dataset API. Source records include complete Catalogue of Life ancestry, exact ranks, labels, links, extinction flags, and traversal. See the versioned manifest and taxonomy notes below. |
 | `Day`, `Month` | Monday-first weekdays and January-first months, numbered from one; checked `TryFrom<u8>`, English abbreviations, Saturday/Sunday weekend convention, and common-year Gregorian month lengths. |
 | `Season`, `Quarter` | Northern Hemisphere meteorological seasons and their months; quarter numbers 1–4 without implying a fiscal start month. |
-| `Suit`, `Rank`, `Card` | Standard 52-card French-suited deck without jokers. `standard_deck()` orders Hearts, Clubs, Spades, Diamonds, then Ace–King. Rank ordinals are not game scores. |
+| `Suit`, `Rank`, `Card` | Standard French-suited deck without jokers. `Card::COUNT` is 52. `Card::ALL` and `standard_deck()` list Hearts, Clubs, Spades, Diamonds, with Ace–King in each suit. Rank ordinals are not game scores. |
 | `DiceFace`, `CoinSide` | Six die faces with checked pip conversions; two sides of an ideal coin. |
 | `RockPaperScissors`, `RoundOutcome` | Three-move game, with outcome from the receiving move's perspective. |
 | `ChessPiece` | Six piece types; ordinals remain list positions. Conventional material values are 1/3/3/5/9, with `None` for the king. These values are a teaching convention, not a position evaluation. |

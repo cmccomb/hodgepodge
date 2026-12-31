@@ -180,6 +180,38 @@ pub struct Card {
     pub rank: Rank,
 }
 
+impl Card {
+    /// The number of cards in a standard deck without jokers.
+    pub const COUNT: usize = Suit::COUNT * Rank::COUNT;
+
+    /// The standard deck in [`standard_deck`] order.
+    ///
+    /// ```
+    /// use hodgepodge::{Card, Rank, Suit};
+    ///
+    /// assert_eq!(Card::ALL.len(), Card::COUNT);
+    /// assert_eq!(Card::ALL[13], Card { suit: Suit::Clubs, rank: Rank::Ace });
+    /// ```
+    pub const ALL: &'static [Self] = &Self::DECK;
+
+    const DECK: [Self; Self::COUNT] = {
+        let first = Self {
+            suit: Suit::ALL[0],
+            rank: Rank::ALL[0],
+        };
+        let mut deck = [first; Self::COUNT];
+        let mut index = 0;
+        while index < deck.len() {
+            deck[index] = Self {
+                suit: Suit::ALL[index / Rank::COUNT],
+                rank: Rank::ALL[index % Rank::COUNT],
+            };
+            index += 1;
+        }
+        deck
+    };
+}
+
 /// Returns 52 unique cards, ordered Hearts, Clubs, Spades, Diamonds, then Ace–King.
 ///
 /// ```
@@ -190,26 +222,7 @@ pub struct Card {
 /// ```
 #[must_use]
 pub fn standard_deck() -> [Card; 52] {
-    const SUITS: [Suit; 4] = [Suit::Hearts, Suit::Clubs, Suit::Spades, Suit::Diamonds];
-    const RANKS: [Rank; 13] = [
-        Rank::Ace,
-        Rank::Two,
-        Rank::Three,
-        Rank::Four,
-        Rank::Five,
-        Rank::Six,
-        Rank::Seven,
-        Rank::Eight,
-        Rank::Nine,
-        Rank::Ten,
-        Rank::Jack,
-        Rank::Queen,
-        Rank::King,
-    ];
-    std::array::from_fn(|i| Card {
-        suit: SUITS[i / 13],
-        rank: RANKS[i % 13],
-    })
+    Card::DECK
 }
 
 /// Shuffles a complete deck with the caller's RNG. Consume it to deal without replacement.

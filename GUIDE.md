@@ -149,6 +149,17 @@ the data license. Keep the attribution when redistributing the classification.
 
 ## Simulate and deal cards
 
+Use `Card::ALL` to browse the standard deck and `standard_deck()` to get an
+owned array. Both are available without optional features.
+
+```rust
+use hodgepodge::{standard_deck, Card};
+
+let deck: [Card; Card::COUNT] = standard_deck();
+assert_eq!(Card::COUNT, 52);
+assert_eq!(Card::ALL, deck.as_slice());
+```
+
 The optional `rand` integration uses **rand 0.9**. Every enum samples uniformly
 by variant; `Card` samples uniformly over 52 suit/rank pairs. Repeated samples
 are with replacement. Shuffle a complete deck and consume it to deal without
@@ -175,10 +186,10 @@ println!("Roll: {roll}; toss: {toss}; hand: {hand:?}");
 # }
 ```
 
-`standard_deck()` needs no features and returns a fixed `[Card; 52]` with no heap
-allocation. It contains no jokers. Rank ordinals and chess-piece ordinals remain
-list positions; `ChessPiece::material_value()` separately exposes a conventional
-score with `None` for the king.
+`standard_deck()` returns a fixed array with no heap allocation or jokers.
+Rank ordinals and chess-piece ordinals remain list positions.
+`ChessPiece::material_value()` separately exposes a conventional score with
+`None` for the king.
 
 ## Work with exact colors
 
