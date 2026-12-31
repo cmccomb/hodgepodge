@@ -71,10 +71,10 @@ the download even when disabled. For persistent taxonomy identity, use
 
 ## More
 
-- [API reference](https://docs.rs/hodgepodge) and [usage guide](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/GUIDE.md)
-- [Dataset scope and sources](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/DATASETS.md)
-- [Migration guide](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/MIGRATION.md) and [changelog](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/CHANGELOG.md)
-- [Runnable examples](https://github.com/cmccomb/hodgepodge/tree/v0.4.2/examples) and [contributing](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/CONTRIBUTING.md)
+- [API reference](https://docs.rs/hodgepodge) and [usage guide](https://github.com/cmccomb/hodgepodge/blob/v0.4.3/GUIDE.md)
+- [Dataset scope and sources](https://github.com/cmccomb/hodgepodge/blob/v0.4.3/DATASETS.md)
+- [Migration guide](https://github.com/cmccomb/hodgepodge/blob/v0.4.3/MIGRATION.md) and [changelog](https://github.com/cmccomb/hodgepodge/blob/v0.4.3/CHANGELOG.md)
+- [Runnable examples](https://github.com/cmccomb/hodgepodge/tree/v0.4.3/examples) and [contributing](https://github.com/cmccomb/hodgepodge/blob/v0.4.3/CONTRIBUTING.md)
 
 Software: **MIT OR Apache-2.0**. Taxonomy classification: **CC BY 4.0**;
-Wikidata enrichment: **CC0**. Retain the bundled [attribution](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/data/taxonomy/NOTICE.md).
+Wikidata enrichment: **CC0**. Retain the bundled [attribution](https://github.com/cmccomb/hodgepodge/blob/v0.4.3/data/taxonomy/NOTICE.md).
