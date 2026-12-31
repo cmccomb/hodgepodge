@@ -17,6 +17,7 @@ have different names, and muscle types do not enumerate left/right instances.
 | `CanadianProvince` | Ten provinces and three territories, Canada Post abbreviations, and `is_territory()`. The existing type name is retained. |
 | `Continent`, `Ocean` | Seven-continent convention using Australia; five named oceans. |
 | `Direction` | Four cardinal directions, opposites, and clockwise bearings in degrees from North. |
+| `CompassPoint` | Eight points clockwise from North, with abbreviations, bearings in 45° steps and opposites. Every `Direction` converts to a `CompassPoint`. `Direction::try_from` returns the original point as an error for NE, SE, SW and NW. |
 | `Country` | Legacy illustrative list including historical names and aliases, such as both Myanmar and Burma. Not an ISO registry or a unique count of sovereign states. |
 | `Element` | 118 elements, atomic numbers, and chemical symbols. Existing identifiers `Aluminum`, `Cesium`, and `Wolfram` remain; Wolfram is tungsten (`W`). Atomic weights are not supplied. |
 | `PlatonicSolid` | The five convex regular polyhedra, ordered by increasing face count. Counts describe faces, edges, vertices, sides per face and faces per vertex. `dual()` exchanges vertices and faces. |
@@ -222,7 +223,7 @@ remain enum identifiers, not stable external codes.
 
 ## Dataset relationships and descriptors
 
-All 58 compact enum datasets and the optional `taxonomy::Species` implement
+All 59 compact enum datasets and the optional `taxonomy::Species` implement
 `Dataset::INFO`; inherent `Type::INFO` and the public `DATASETS` slice expose the
 same descriptor. Each descriptor has a qualified ID, scope, coverage category,
 source references with recorded editions/check dates, and a representation

@@ -143,6 +143,42 @@ fn calendar_and_compass_metadata_follow_documented_conventions() {
 }
 
 #[test]
+fn compass_points_match_the_eight_point_rose() {
+    let rows = include_str!("fixtures/compass-points.tsv").lines();
+    assert_eq!(CompassPoint::COUNT, 8);
+    assert_eq!(rows.clone().count(), CompassPoint::COUNT);
+    for (&point, row) in CompassPoint::ALL.iter().zip(rows) {
+        let (name, rest) = row.split_once('\t').unwrap();
+        let (abbreviation, degrees) = rest.split_once('\t').unwrap();
+        assert_eq!(point.as_str(), name);
+        assert_eq!(point.abbreviation(), abbreviation);
+        assert_eq!(point.bearing_degrees(), degrees.parse::<u16>().unwrap());
+        assert_eq!(
+            point.opposite().bearing_degrees(),
+            (point.bearing_degrees() + 180) % 360
+        );
+        assert_eq!(point.opposite().opposite(), point);
+    }
+}
+
+#[test]
+fn only_cardinal_points_round_trip_through_direction() {
+    use Direction::{East, North, South, West};
+
+    assert_eq!(Direction::ALL, &[North, South, East, West]);
+    for &direction in Direction::ALL {
+        let point = CompassPoint::from(direction);
+        assert_eq!(point.bearing_degrees(), direction.bearing_degrees());
+        assert_eq!(Direction::try_from(point), Ok(direction));
+    }
+    for &point in CompassPoint::ALL {
+        if point.bearing_degrees() % 90 != 0 {
+            assert_eq!(Direction::try_from(point), Err(point));
+        }
+    }
+}
+
+#[test]
 fn metadata_respects_existing_numeric_meanings() {
     assert_eq!(ChessPiece::King.material_value(), None);
     assert_eq!(ChessPiece::Queen.material_value(), Some(9));

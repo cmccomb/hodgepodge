@@ -13,6 +13,86 @@ dataset_enum! {
 }
 
 dataset_enum! {
+    /// The eight compass points, ordered clockwise from north.
+    ///
+    /// ```
+    /// use hodgepodge::{CompassPoint, Direction};
+    ///
+    /// let heading = CompassPoint::Northeast;
+    /// assert_eq!(heading.abbreviation(), "NE");
+    /// assert_eq!(heading.bearing_degrees(), 45);
+    /// assert_eq!(heading.opposite(), CompassPoint::Southwest);
+    /// assert_eq!(Direction::try_from(heading), Err(heading));
+    /// assert_eq!(CompassPoint::from(Direction::West), CompassPoint::West);
+    /// ```
+    pub enum CompassPoint {
+        North,
+        Northeast,
+        East,
+        Southeast,
+        South,
+        Southwest,
+        West,
+        Northwest,
+    }
+}
+
+impl CompassPoint {
+    /// Returns the one- or two-letter compass abbreviation.
+    #[must_use]
+    pub const fn abbreviation(self) -> &'static str {
+        match self {
+            Self::North => "N",
+            Self::Northeast => "NE",
+            Self::East => "E",
+            Self::Southeast => "SE",
+            Self::South => "S",
+            Self::Southwest => "SW",
+            Self::West => "W",
+            Self::Northwest => "NW",
+        }
+    }
+
+    /// Returns the bearing in degrees clockwise from north, from 0 to 315.
+    #[must_use]
+    pub const fn bearing_degrees(self) -> u16 {
+        self as u16 * 45
+    }
+
+    /// Returns the point half a turn away.
+    #[must_use]
+    pub const fn opposite(self) -> Self {
+        Self::ALL[(self as usize + 4) % Self::COUNT]
+    }
+}
+
+impl From<Direction> for CompassPoint {
+    fn from(direction: Direction) -> Self {
+        match direction {
+            Direction::North => Self::North,
+            Direction::South => Self::South,
+            Direction::East => Self::East,
+            Direction::West => Self::West,
+        }
+    }
+}
+
+/// Converts a cardinal point, returning the original point for an intercardinal bearing.
+impl TryFrom<CompassPoint> for Direction {
+    type Error = CompassPoint;
+
+    fn try_from(point: CompassPoint) -> Result<Self, Self::Error> {
+        match point {
+            CompassPoint::North => Ok(Self::North),
+            CompassPoint::South => Ok(Self::South),
+            CompassPoint::East => Ok(Self::East),
+            CompassPoint::West => Ok(Self::West),
+            _ => Err(point),
+        }
+    }
+}
+
+dataset_enum! {
     /// Continents of the world
     pub enum Continent {
         NorthAmerica => "North America",

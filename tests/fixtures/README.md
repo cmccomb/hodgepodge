@@ -108,6 +108,13 @@ used here; source text and illustrations are not included in the crate.
   See `DATASETS.md` for scope, source links, naming rules and legacy aliases.
   `iso-countries-source.json` records capture/check metadata and checksums.
 
+## Eight-point compass
+
+[`compass-points.tsv`](compass-points.tsv) pairs each Rust name with the
+abbreviation in the Ordnance Survey [eight-point compass diagram, page 1](https://www.ordnancesurvey.co.uk/mapzone/assets/doc/map-skills/Compasses-and-Directions-en.pdf#page=1)
+and its bearing in degrees. Following [Compass bearings, page 2](https://www.ordnancesurvey.co.uk/mapzone/map-skills/compass-bearings/page-two),
+start at 0° for north and divide a clockwise turn into eight equal 45° steps.
+
 ## Chess colors
 
 [`chess-colors.tsv`](chess-colors.tsv) lists each side and its opponent.
