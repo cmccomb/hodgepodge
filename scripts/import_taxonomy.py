@@ -226,16 +226,19 @@ def fetch_wikidata(cache, col, data=None):
     rows = sorted({tuple(row) for r in results for row in r['rows']})
     output = data / 'wikidata.tsv.gz'
     write_tsv(output, WD_HEAD, rows)
+    query_bytes = (QUERY.replace('\r\n', '\n').replace('\r', '\n') + '\n').encode('utf-8')
     capture = {'endpoint': 'https://query.wikidata.org/sparql', 'license': 'CC0-1.0',
                'first_retrieved_at': min(r.get('first_retrieved_at', r['retrieved_at']) for r in results),
                'last_retrieved_at': max(r['retrieved_at'] for r in results),
                'queried_col_ids': len(ids), 'batches': len(batches),
                'batching': 'Up to 15,000 input IDs per logical batch; reuse smaller checkpoints and reduce request size after timeouts.',
-               'query_template_sha256': hashlib.sha256((QUERY + '\n').encode()).hexdigest(),
+               'query_template_sha256': hashlib.sha256(query_bytes).hexdigest(),
                'execution': 'Logical query; some batches use optimizer None to evaluate bound IDs first.',
                'normalized_snapshot_sha256': sha(output)}
-    (data / 'wikidata-capture.json').write_text(json.dumps(capture, indent=2) + '\n')
-    (data / 'query.rq').write_text(QUERY + '\n')
+    (data / 'wikidata-capture.json').write_text(
+        json.dumps(capture, indent=2) + '\n', encoding='utf-8', newline='\n'
+    )
+    (data / 'query.rq').write_bytes(query_bytes)
 
 
 def select(col, candidates):

@@ -147,6 +147,31 @@ class ImportTests(unittest.TestCase):
                 self.assertEqual(capture['queried_col_ids'], 15001)
                 self.assertEqual(capture['query_template_sha256'], importer.sha(data / 'query.rq'))
 
+    def test_fetch_wikidata_writes_canonical_lf_query_provenance_even_under_crlf_text_mode(self):
+        col = {'C1': taxon('C1', 'N', 'Genus species1', 'species')}
+        original_write_text = Path.write_text
+
+        def crlf_write_text(path_obj, data, *args, **kwargs):
+            if 'newline' not in kwargs:
+                data = data.replace('\r\n', '\n').replace('\n', '\r\n')
+                kwargs['newline'] = ''
+            return original_write_text(path_obj, data, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as temporary:
+            cache = Path(temporary)
+            data = cache / 'data'
+            data.mkdir()
+            with mock.patch.object(importer, 'DATA', data), \
+                 mock.patch.object(Path, 'write_text', crlf_write_text), \
+                 mock.patch.object(importer.urllib.request, 'urlopen',
+                                   return_value=io.BytesIO(b'{"results":{"bindings":[]}}')), \
+                 contextlib.redirect_stdout(io.StringIO()):
+                importer.fetch_wikidata(cache, col, data)
+            query_bytes = (data / 'query.rq').read_bytes()
+            self.assertNotIn(b'\r\n', query_bytes)
+            capture = json.loads((data / 'wikidata-capture.json').read_text(encoding='utf-8'))
+            self.assertEqual(capture['query_template_sha256'], importer.sha(data / 'query.rq'))
+
 
 
 class TransactionTests(unittest.TestCase):
