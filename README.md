@@ -5,7 +5,7 @@
 # hodgepodge
 
 Ready-made Rust datasets for teaching, prototypes, simulations, and test fixtures.
-**58 compact enums** cover colors, chemistry, anatomy, biology, geography,
+**59 compact enums** cover colors, chemistry, anatomy, biology, geography,
 geometry, geologic time, calendars, and games. Optional taxonomy adds **80,868 animal species**.
 
 Rust **1.71+**. No default dependencies.

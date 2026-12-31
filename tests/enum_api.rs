@@ -15,6 +15,7 @@ macro_rules! all_datasets {
         $check::<PlatonicSolid>();
         $check::<Element>();
         $check::<Direction>();
+        $check::<CompassPoint>();
         $check::<Continent>();
         $check::<EU>();
         $check::<States>();
@@ -194,7 +195,7 @@ fn every_dataset_has_explicit_provenance_and_unique_identity() {
     all_datasets!(check);
     let ids: std::collections::HashSet<_> = DATASETS.iter().map(|info| info.id).collect();
     assert_eq!(ids.len(), DATASETS.len());
-    assert_eq!(DATASETS.len(), 58 + usize::from(cfg!(feature = "taxonomy")));
+    assert_eq!(DATASETS.len(), 59 + usize::from(cfg!(feature = "taxonomy")));
     assert_eq!(Country::INFO.coverage, DatasetCoverage::LegacyIllustration);
     assert_eq!(Muscle::INFO.coverage, DatasetCoverage::CuratedSelection);
 }

@@ -85,6 +85,18 @@ const ELEMENT: DatasetSource = DatasetSource {
     version: Some("2024"),
     checked_on: Some("2026-09-19"),
 };
+const COMPASS_POINTS: DatasetSource = DatasetSource {
+    title: "Ordnance Survey, Compasses and directions, page 1",
+    url: "https://www.ordnancesurvey.co.uk/mapzone/assets/doc/map-skills/Compasses-and-Directions-en.pdf#page=1",
+    version: None,
+    checked_on: Some("2026-12-31"),
+};
+const COMPASS_BEARINGS: DatasetSource = DatasetSource {
+    title: "Ordnance Survey, Compass bearings, page 2",
+    url: "https://www.ordnancesurvey.co.uk/mapzone/map-skills/compass-bearings/page-two",
+    version: None,
+    checked_on: Some("2026-12-31"),
+};
 const PLATONIC_SOLIDS: DatasetSource = DatasetSource {
     title: "Euclid's Elements, Book XIII, Proposition 18",
     url: "https://mathcs.clarku.edu/~djoyce/elements/bookXIII/propXIII18.html",
@@ -295,6 +307,14 @@ describe!(
     "Four cardinal directions; bearings are clockwise from north; no intercardinal points.",
     CompleteConvention,
     &[CONVENTION],
+    "MIT OR Apache-2.0"
+);
+describe!(
+    crate::CompassPoint,
+    "geography.compass_point",
+    "Four cardinal and four intercardinal points in 45-degree steps clockwise from north.",
+    CompleteConvention,
+    &[COMPASS_POINTS, COMPASS_BEARINGS],
     "MIT OR Apache-2.0"
 );
 describe!(
@@ -557,6 +577,7 @@ pub const DATASETS: &[DatasetInfo] = &[
     crate::Element::INFO,
     crate::PlatonicSolid::INFO,
     crate::Direction::INFO,
+    crate::CompassPoint::INFO,
     crate::Continent::INFO,
     crate::Ocean::INFO,
     crate::EU::INFO,
