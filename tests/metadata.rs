@@ -55,6 +55,45 @@ fn every_si_prefix_has_the_reference_symbol_and_signed_exponent() {
 }
 
 #[test]
+fn ansi_state_codes_match_the_census_table() {
+    let rows = include_str!("fixtures/ansi-states.tsv").lines();
+    assert_eq!(rows.clone().count(), 50);
+    assert_eq!(States::COUNT, 50);
+    let mut codes = HashSet::new();
+    for (&state, row) in States::ALL.iter().zip(rows) {
+        let (name, code) = row.split_once('\t').unwrap();
+        assert_eq!(state.label(), name);
+        assert_eq!(state.ansi_code(), code);
+        assert_eq!(States::from_ansi_code(code), Some(state));
+        assert!(codes.insert(code));
+    }
+
+    for number in 0..100 {
+        let code = format!("{number:02}");
+        assert_eq!(
+            States::from_ansi_code(&code).is_some(),
+            codes.contains(code.as_str()),
+            "{code}"
+        );
+    }
+}
+
+#[test]
+fn ansi_state_codes_are_exact_and_separate_from_names_and_postal_codes() {
+    for bad in [
+        "", "1", "001", " 01", "01 ", "+1", "0a", "０１", "AL", "11", "72",
+    ] {
+        assert_eq!(States::from_ansi_code(bad), None, "{bad:?}");
+    }
+    assert_eq!(States::from_postal_abbreviation("01"), None);
+    assert_eq!(
+        States::from_postal_abbreviation("al"),
+        Some(States::Alabama)
+    );
+    assert!("01".parse::<States>().is_err());
+}
+
+#[test]
 fn geographic_postal_codes_match_official_reference_sets() {
     let mut states = HashSet::new();
     let mut provinces = HashSet::new();

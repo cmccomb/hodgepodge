@@ -13,7 +13,7 @@ have different names, and muscle types do not enumerate left/right instances.
 | `CSS` | All 148 opaque CSS named colors. Aliases share exact `rgb()` values. `transparent` and `currentcolor` are excluded. |
 | `RGB`, `CMYK`, `ROYGBIV` | Chosen RGB swatches for familiar palettes. CMYK is not an ink-conversion model; rainbow swatches do not specify wavelengths. All color types expose `rgb_channels()`. |
 | `EU` | The 27 EU members as of September 2026; existing names such as `CzechRepublic` are preserved. |
-| `States` | The 50 US states and USPS abbreviations; excludes DC and territories. |
+| `States` | The 50 US states, USPS abbreviations and two-digit ANSI codes. `ansi_code()` returns the [Census Bureau's FIPS State Numeric Code](https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html) as a string. `States::from_ansi_code` accepts exactly two ASCII digits, including leading zeroes. DC and territories are excluded. |
 | `CanadianProvince` | Ten provinces and three territories, Canada Post abbreviations, and `is_territory()`. The existing type name is retained. |
 | `Continent`, `Ocean` | Seven-continent convention using Australia; five named oceans. |
 | `Direction` | Four cardinal directions, opposites, and clockwise bearings in degrees from North. |
