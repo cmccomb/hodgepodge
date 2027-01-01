@@ -127,6 +127,12 @@ const US: DatasetSource = DatasetSource {
     version: None,
     checked_on: Some("2026-09-19"),
 };
+const US_CENSUS: DatasetSource = DatasetSource {
+    title: "US Census Bureau ANSI Codes for States",
+    url: "https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html",
+    version: None,
+    checked_on: Some("2027-01-01"),
+};
 const CA: DatasetSource = DatasetSource { title: "Canada Post symbols and abbreviations", url: "https://www.canadapost-postescanada.ca/cpc/en/support/articles/addressing-guidelines/symbols-and-abbreviations.page", version: None, checked_on: Some("2026-09-19") };
 const UN: DatasetSource = DatasetSource {
     title: "UN Statistics Division M49 country and area codes",
@@ -344,9 +350,9 @@ describe!(
 describe!(
     crate::States,
     "geography.states",
-    "50 US states and postal abbreviations; excludes DC, territories and military addresses.",
+    "50 US states with USPS abbreviations and two-digit ANSI codes, excluding DC, territories and military addresses.",
     CompleteSnapshot,
-    &[US],
+    &[US, US_CENSUS],
     "MIT OR Apache-2.0"
 );
 describe!(

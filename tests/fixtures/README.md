@@ -145,3 +145,10 @@ the tetrahedron and pairing the other four solids as shown in the table.
 [`deck-order.tsv`](deck-order.tsv) lists the suit order on the first row and the
 rank order within each suit on the second. It records the deck convention
 documented in [hodgepodge 0.4.2](https://github.com/cmccomb/hodgepodge/blob/v0.4.2/DATASETS.md).
+
+## ANSI state codes
+
+[`ansi-states.tsv`](ansi-states.tsv) records the name and FIPS State Numeric Code
+columns of the [US Census Bureau's ANSI state table](https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html),
+checked January 1, 2027. The fixture retains leading zeroes and the 50 state rows
+in source order. The District of Columbia (11) is outside `States`.

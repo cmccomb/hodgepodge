@@ -505,6 +505,82 @@ impl Direction {
 }
 
 impl States {
+    /// Returns the two-digit ANSI state code (FIPS State Numeric Code).
+    /// The leading zero is significant when joining Census tables.
+    ///
+    /// ```
+    /// use hodgepodge::States;
+    ///
+    /// assert_eq!(States::Alabama.ansi_code(), "01");
+    /// assert_eq!(States::from_ansi_code("01"), Some(States::Alabama));
+    /// assert_eq!(States::from_ansi_code("11"), None); // DC is outside the 50 states.
+    /// ```
+    #[must_use]
+    pub const fn ansi_code(self) -> &'static str {
+        match self {
+            Self::Alabama => "01",
+            Self::Alaska => "02",
+            Self::Arizona => "04",
+            Self::Arkansas => "05",
+            Self::California => "06",
+            Self::Colorado => "08",
+            Self::Connecticut => "09",
+            Self::Delaware => "10",
+            Self::Florida => "12",
+            Self::Georgia => "13",
+            Self::Hawaii => "15",
+            Self::Idaho => "16",
+            Self::Illinois => "17",
+            Self::Indiana => "18",
+            Self::Iowa => "19",
+            Self::Kansas => "20",
+            Self::Kentucky => "21",
+            Self::Louisiana => "22",
+            Self::Maine => "23",
+            Self::Maryland => "24",
+            Self::Massachusetts => "25",
+            Self::Michigan => "26",
+            Self::Minnesota => "27",
+            Self::Mississippi => "28",
+            Self::Missouri => "29",
+            Self::Montana => "30",
+            Self::Nebraska => "31",
+            Self::Nevada => "32",
+            Self::NewHampshire => "33",
+            Self::NewJersey => "34",
+            Self::NewMexico => "35",
+            Self::NewYork => "36",
+            Self::NorthCarolina => "37",
+            Self::NorthDakota => "38",
+            Self::Ohio => "39",
+            Self::Oklahoma => "40",
+            Self::Oregon => "41",
+            Self::Pennsylvania => "42",
+            Self::RhodeIsland => "44",
+            Self::SouthCarolina => "45",
+            Self::SouthDakota => "46",
+            Self::Tennessee => "47",
+            Self::Texas => "48",
+            Self::Utah => "49",
+            Self::Vermont => "50",
+            Self::Virginia => "51",
+            Self::Washington => "53",
+            Self::WestVirginia => "54",
+            Self::Wisconsin => "55",
+            Self::Wyoming => "56",
+        }
+    }
+
+    /// Looks up exactly two ASCII digits without trimming or zero-padding the input.
+    /// Codes for the District of Columbia and territories return `None`.
+    #[must_use]
+    pub fn from_ansi_code(code: &str) -> Option<Self> {
+        Self::ALL
+            .iter()
+            .copied()
+            .find(|state| state.ansi_code() == code)
+    }
+
     /// Returns the two-letter postal abbreviation.
     #[must_use]
     pub const fn postal_abbreviation(self) -> &'static str {

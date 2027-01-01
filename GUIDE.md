@@ -249,6 +249,8 @@ use hodgepodge::{AminoAcid, Bone, Codon, CodonMeaning, Element, GeologicEon,
 
 assert_eq!(Element::from_symbol("Fe"), Some(Element::Iron));
 assert_eq!(States::from_postal_abbreviation("pa"), Some(States::Pennsylvania));
+assert_eq!(States::Alabama.ansi_code(), "01");
+assert_eq!(States::from_ansi_code("01"), Some(States::Alabama));
 assert_eq!(Bone::LeftFemur.mirrored(), Bone::RightFemur);
 assert_eq!(GeologicEon::Phanerozoic.eras().count(), 3);
 assert_eq!(Codon::Aug.standard_meaning(), CodonMeaning::AminoAcid(AminoAcid::Methionine));
