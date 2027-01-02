@@ -244,10 +244,12 @@ Existing parsing still uses canonical variant names. Named code lookups keep
 postal codes, element symbols and other external identifiers explicit.
 
 ```rust
-use hodgepodge::{AminoAcid, Bone, Codon, CodonMeaning, Element, GeologicEon,
+use hodgepodge::{AminoAcid, Bone, Codon, CodonMeaning, DwarfPlanet, Element, GeologicEon,
     Hemisphere, IsoCountry, Month, SiBaseQuantity, SiPrefix, States};
 
 assert_eq!(Element::from_symbol("Fe"), Some(Element::Iron));
+assert_eq!(DwarfPlanet::Ceres.minor_planet_number(), 1);
+assert_eq!(DwarfPlanet::from_minor_planet_number(134_340), Some(DwarfPlanet::Pluto));
 assert_eq!(States::from_postal_abbreviation("pa"), Some(States::Pennsylvania));
 assert_eq!(States::Alabama.ansi_code(), "01");
 assert_eq!(States::from_ansi_code("01"), Some(States::Alabama));

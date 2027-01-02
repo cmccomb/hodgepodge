@@ -109,6 +109,18 @@ const PLANET: DatasetSource = DatasetSource {
     version: None,
     checked_on: Some("2026-09-19"),
 };
+const DWARF_PLANET: DatasetSource = DatasetSource {
+    title: "NASA dwarf planets overview",
+    url: "https://science.nasa.gov/dwarf-planets/",
+    version: None,
+    checked_on: Some("2027-01-02"),
+};
+const JPL_SBDB: DatasetSource = DatasetSource {
+    title: "JPL Small-Body Database Lookup",
+    url: "https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html",
+    version: None,
+    checked_on: Some("2027-01-02"),
+};
 const FIDE: DatasetSource = DatasetSource {
     title: "FIDE Laws of Chess, Article 1.2",
     url: "https://handbook.fide.com/chapter/e012023",
@@ -297,6 +309,14 @@ describe!(
     "The eight solar-system planets in orbital order; dwarf planets are excluded.",
     CompleteConvention,
     &[PLANET],
+    "MIT OR Apache-2.0"
+);
+describe!(
+    crate::DwarfPlanet,
+    "science.dwarf_planet",
+    "The five dwarf planets listed in NASA's overview of IAU recognition, in alphabetical order, with permanent minor-planet numbers.",
+    CompleteSnapshot,
+    &[DWARF_PLANET, JPL_SBDB],
     "MIT OR Apache-2.0"
 );
 describe!(
@@ -580,6 +600,7 @@ pub const DATASETS: &[DatasetInfo] = &[
     crate::SiBaseQuantity::INFO,
     crate::SiBaseUnit::INFO,
     crate::Planet::INFO,
+    crate::DwarfPlanet::INFO,
     crate::Element::INFO,
     crate::PlatonicSolid::INFO,
     crate::Direction::INFO,

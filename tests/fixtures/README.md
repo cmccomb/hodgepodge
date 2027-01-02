@@ -152,3 +152,11 @@ documented in [hodgepodge 0.4.2](https://github.com/cmccomb/hodgepodge/blob/v0.4
 columns of the [US Census Bureau's ANSI state table](https://www.census.gov/library/reference/code-lists/ansi/ansi-codes-for-states.html),
 checked January 1, 2027. The fixture retains leading zeroes and the 50 state rows
 in source order. The District of Columbia (11) is outside `States`.
+
+## Dwarf planets
+
+[`dwarf-planets.tsv`](dwarf-planets.tsv) lists the five dwarf planets identified
+in NASA's [dwarf planet overview](https://science.nasa.gov/dwarf-planets/) of IAU
+recognition in alphabetical order alongside their permanent minor-planet numbers
+from the [JPL Small-Body Database](https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html),
+checked January 2, 2027.

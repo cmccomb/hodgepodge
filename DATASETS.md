@@ -22,6 +22,7 @@ have different names, and muscle types do not enumerate left/right instances.
 | `Element` | 118 elements, atomic numbers, and chemical symbols. Existing identifiers `Aluminum`, `Cesium`, and `Wolfram` remain; Wolfram is tungsten (`W`). Atomic weights are not supplied. |
 | `PlatonicSolid` | The five convex regular polyhedra, ordered by increasing face count. Counts describe faces, edges, vertices, sides per face and faces per vertex. `dual()` exchanges vertices and faces. |
 | `Planet` | Eight solar-system planets, Mercury–Neptune, with one-based orbital order. Pluto is excluded as a dwarf planet. |
+| `DwarfPlanet` | Five dwarf planets from NASA's overview of IAU recognition (Ceres, Eris, Haumea, Makemake, Pluto) in alphabetical order, with permanent JPL minor-planet numbers and checked reverse lookup (`from_minor_planet_number`). Numbers are stored separately from `ALL` position. |
 | `PrefixLarge`, `PrefixSmall` | All 24 SI prefixes including the four 2022 additions; case-sensitive symbols and signed exponents. Existing small-prefix discriminants remain positive magnitudes. Micro's symbol is `µ` (U+00B5). |
 | `Unit` | Seven physical quantity categories and an SI unit symbol for each. These categories are not the seven SI base quantities; volume uses `m³` and plane angle uses `rad`. |
 | `TaxonomicRank` | Eight introductory ranks, Domain–Species, with a next-broader-rank relationship. Intermediate ranks are excluded from this enum. |
@@ -223,7 +224,7 @@ remain enum identifiers, not stable external codes.
 
 ## Dataset relationships and descriptors
 
-All 59 compact enum datasets and the optional `taxonomy::Species` implement
+All 60 compact enum datasets and the optional `taxonomy::Species` implement
 `Dataset::INFO`; inherent `Type::INFO` and the public `DATASETS` slice expose the
 same descriptor. Each descriptor has a qualified ID, scope, coverage category,
 source references with recorded editions/check dates, and a representation
