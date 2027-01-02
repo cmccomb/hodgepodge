@@ -115,6 +115,39 @@ dataset_enum! {
 }
 
 dataset_enum! {
+    /// The five dwarf planets identified in NASA's overview of IAU recognition,
+    /// listed in alphabetical order.
+    ///
+    /// Permanent minor-planet numbers are exposed separately from declaration
+    /// order and `ALL` positions.
+    ///
+    /// ```
+    /// use hodgepodge::DwarfPlanet;
+    ///
+    /// assert_eq!(DwarfPlanet::Ceres.minor_planet_number(), 1);
+    /// assert_eq!(DwarfPlanet::from_minor_planet_number(1), Some(DwarfPlanet::Ceres));
+    /// assert_eq!(DwarfPlanet::Pluto.minor_planet_number(), 134_340);
+    /// assert_eq!(DwarfPlanet::from_minor_planet_number(134_340), Some(DwarfPlanet::Pluto));
+    /// ```
+    pub enum DwarfPlanet {
+        /// [Ceres](https://science.nasa.gov/dwarf-planets/ceres/) (minor planet 1).
+        Ceres => "Ceres",
+
+        /// [Eris](https://science.nasa.gov/dwarf-planets/eris/) (minor planet 136199).
+        Eris => "Eris",
+
+        /// [Haumea](https://science.nasa.gov/dwarf-planets/haumea/) (minor planet 136108).
+        Haumea => "Haumea",
+
+        /// [Makemake](https://science.nasa.gov/dwarf-planets/makemake/) (minor planet 136472).
+        Makemake => "Makemake",
+
+        /// [Pluto](https://science.nasa.gov/dwarf-planets/pluto/) (minor planet 134340).
+        Pluto => "Pluto",
+    }
+}
+
+dataset_enum! {
     /// List of the elements
     #[allow(missing_docs)]
     pub enum Element {
@@ -465,6 +498,34 @@ impl Planet {
     #[must_use]
     pub const fn orbital_order(self) -> u8 {
         self as u8
+    }
+}
+
+impl DwarfPlanet {
+    /// Returns the permanent minor-planet catalog number assigned in the JPL
+    /// Small-Body Database. Stored separately from the enum's position in `ALL`.
+    #[must_use]
+    pub const fn minor_planet_number(self) -> u32 {
+        match self {
+            Self::Ceres => 1,
+            Self::Eris => 136_199,
+            Self::Haumea => 136_108,
+            Self::Makemake => 136_472,
+            Self::Pluto => 134_340,
+        }
+    }
+
+    /// Looks up a dwarf planet by its exact permanent minor-planet number.
+    #[must_use]
+    pub const fn from_minor_planet_number(number: u32) -> Option<Self> {
+        match number {
+            1 => Some(Self::Ceres),
+            136_199 => Some(Self::Eris),
+            136_108 => Some(Self::Haumea),
+            136_472 => Some(Self::Makemake),
+            134_340 => Some(Self::Pluto),
+            _ => None,
+        }
     }
 }
 

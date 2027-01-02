@@ -239,6 +239,69 @@ fn metadata_respects_existing_numeric_meanings() {
     }
 }
 
+#[test]
+fn dwarf_planets_match_nasa_and_jpl_fixture() {
+    let rows = include_str!("fixtures/dwarf-planets.tsv").lines();
+    assert_eq!(DwarfPlanet::COUNT, 5);
+    assert_eq!(rows.clone().count(), DwarfPlanet::COUNT);
+    assert_eq!(
+        DwarfPlanet::ALL,
+        &[
+            DwarfPlanet::Ceres,
+            DwarfPlanet::Eris,
+            DwarfPlanet::Haumea,
+            DwarfPlanet::Makemake,
+            DwarfPlanet::Pluto,
+        ]
+    );
+    let mut numbers = HashSet::new();
+    for (index, (&planet, row)) in DwarfPlanet::ALL.iter().zip(rows).enumerate() {
+        let (name, number_str) = row.split_once('\t').unwrap();
+        let number: u32 = number_str.parse().unwrap();
+        assert_eq!(planet.as_str(), name);
+        assert_eq!(planet.label(), name);
+        assert_eq!(planet.minor_planet_number(), number);
+        assert_eq!(DwarfPlanet::from_minor_planet_number(number), Some(planet));
+        assert!(numbers.insert(number));
+        if index > 0 {
+            assert!(DwarfPlanet::ALL[index - 1].as_str() < planet.as_str());
+        }
+    }
+    // Examples called out in scope, stored independently from `ALL` indices.
+    assert_eq!(DwarfPlanet::Ceres as usize, 0);
+    assert_eq!(DwarfPlanet::Ceres.minor_planet_number(), 1);
+    assert_eq!(DwarfPlanet::Pluto as usize, 4);
+    assert_eq!(DwarfPlanet::Pluto.minor_planet_number(), 134_340);
+    assert_eq!(
+        DwarfPlanet::from_minor_planet_number(1),
+        Some(DwarfPlanet::Ceres)
+    );
+    assert_eq!(
+        DwarfPlanet::from_minor_planet_number(134_340),
+        Some(DwarfPlanet::Pluto)
+    );
+    // Alphabetical order does not follow minor-planet catalog numbers.
+    assert!(DwarfPlanet::Eris.minor_planet_number() > DwarfPlanet::Pluto.minor_planet_number());
+    assert_eq!(DwarfPlanet::INFO.id, "science.dwarf_planet");
+    assert_eq!(
+        DwarfPlanet::INFO.coverage,
+        DatasetCoverage::CompleteSnapshot
+    );
+    assert!(DwarfPlanet::INFO
+        .sources
+        .iter()
+        .all(|source| source.checked_on == Some("2027-01-02")));
+}
+
+#[test]
+fn dwarf_planet_lookup_rejects_unassigned_numbers_and_numeric_names() {
+    for bad in [0, 2, 4, 134_339, 134_341, 136_109, u32::MAX] {
+        assert_eq!(DwarfPlanet::from_minor_planet_number(bad), None, "{bad}");
+    }
+    assert!("1".parse::<DwarfPlanet>().is_err());
+    assert!("134340".parse::<DwarfPlanet>().is_err());
+}
+
 #[cfg(feature = "serde")]
 #[test]
 fn removed_planet_is_rejected_in_stored_data() {
